@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1; /* makes sure footer stays down */
+      display: flex;
+      justify-content: center; /* horizontal centering */
+      align-items: center;     /* vertical centering */ 
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      color: #00e5ff;
+    }
+
+    /* Search bar */
+    #search {
+      margin-bottom: 1.5rem;
+    }
+    #cityInput {
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      width: 70%;
+      max-width: 300px;
+      font-size: 1rem;
+    }
+    #searchBtn {
+      padding: 0.6rem 1rem;
+      margin-left: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: #00e5ff;
+      color: #0d1117;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #searchBtn:hover {
+      background: #00bcd4;
+    }
+
+    /* Weather panels */
+    #currentWeather {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid #00e5ff;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    #forecast {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .forecast-day {
+      flex: 1 1 150px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid #00e5ff;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .forecast-day img,
+    #currentWeather img {
+      width: 60px;
+      height: 60px;
+    }
+
+    /* Back button */
+    .back-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #00e5ff;
+      color: #0d1117;
+      font-size: 1rem;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 15px #00e5ff, 0 0 30px #00bcd4;
+      transition: all 0.3s ease-in-out;
+    }
+    .back-btn:hover {
+      background: #00bcd4;
+      color: white;
+      box-shadow: 0 0 25px #00e5ff, 0 0 50px #00bcd4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0, 0, 50, 0.8);
+      border-top: 1px solid #00e5ff;
+      font-size: 0.9rem;
+    }
+
+    footer:hover {
+      text-shadow: 0 0 6px #00f0ff, 0 0 12px #33ffff;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="container">
+     <h1>Weather Dashboard</h1>
+     <div class="search">
+       <input type="text" id="cityInput" placeholder="Enter city name" />
+       <button id="searchBtn">Search</button>
+     </div>
+     <div id="currentWeather">
+       <h2>Current Weather</h2>
+       <p>Search for a city to see results.</p>
+     </div>
+     <div id="forecast"></div>
+
+     <!-- Back to Dashboard Button -->
+     <a href="dashboard.html" class="back-btn"> Back to Dashboard</a> 
+   </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Code by Cross. All rights reserved.</p>
+  </footer>
+
+  <!-- Particles.js Library -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80 },
+        "color": { "value": "#00f0ff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6 },
+        "size": { "value": 3 },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#00f0ff",
+          "opacity": 0.4,
+          "width": 1
+        },
+        "move": { "enable": true, "speed": 2 }
+      },
+      "retina_detect": true
+    });
+  </script>
+
+  <script>
+    const apiKey = "812995ca04e6a01c5ed4353b82ed4e61";
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const city = document.getElementById("cityInput").value.trim();
+      if (city) {
+        fetchWeather(city);
+      }
+    });
+
+    async function fetchWeather(city) {
+      try {
+        const WeatherRes = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=imperial`);
+        const weatherData = await WeatherRes.json();
+
+        const icon = weatherData.weather[0].icon;
+        const iconUrl = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+        document.getElementById("currentWeather").innerHTML = `
+          <h2>${weatherData.name}</h2>
+          <img src="${iconUrl}" alt="${weatherData.weather[0].description}">
+          <p>${weatherData.weather[0].description}</p>
+          <p>Temp: ${weatherData.main.temp} F</p>
+          <p>Humidity: ${weatherData.main.humidity}%</p>
+          <p>Wind: ${weatherData.wind.speed} mph</p>
+        `;
+
+        // Forecast
+        const forecastRes = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=imperial`);
+        const forecastData = await forecastRes.json();
+
+        const forecastEl = document.getElementById("forecast");
+        forecastEl.innerHTML = "<h2>5-Day Forecast</h2>";
+
+        const daily = forecastData.list.filter(item => item.dt_txt.includes("12:00:00"));
+
+        daily.forEach(day => {
+          const date = new Date(day.dt_txt).toLocaleDateString();
+          const icon = day.weather[0].icon;
+          const iconUrl = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+          forecastEl.innerHTML += `
+            <div class="forecast-day">
+              <h3>${date}</h3>
+              <img src-="${iconUrl}" alt="${day.weather[0].description}">
+              <p>${day.weather[0].description}</p>
+              <p>${day.main.temp} F</p>
+              <p>${day.main.humidity}%</P>
+            </div>
+          `;
+        });
+      } catch (error) {
+        document.getElementById("currentWeather").innerHTML = `<p>Error: Could not fetch weather. Please try again.</p>`;
+      }
+    }
+  </script>
+ </body>
+ </html> 

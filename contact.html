@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Me</title>
+  <style>
+    /* ===== Base Page Layout ===== */
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #e9fcff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* ===== Particle Canvas ===== */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: #0a0a0a;
+    }
+
+    /* ===== Header ===== */
+    h1 {
+      text-align: center;
+      color: #00e5ff;
+      text-shadow: 0 0 15px #00e5ff;
+      margin-top: 40px;
+    }
+
+    /* ===== Contact Form ===== */
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    label {
+      align-self: flex-start;
+      margin-top: 10px;
+      color: #aefcff;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      background: rgba(0, 0, 0, 0.5);
+      color: #e9fcff;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #00e5ff;
+      box-shadow: 0 0 10px #00e5ff;
+    }
+
+    /* ===== Buttons ==== */
+    .btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00e5ff, #00bcd4);
+      color: #00141a;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.8);
+    }
+
+    .back-btn {
+      background: transparent;
+      color: #00e5ff;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .back-btn:hover {
+      background: #00e5ff;
+      color: #00141a;
+      box-shadow: 0 0 25px #00e5ff;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 15px 0;
+      color: #00e5ff;
+      font-size: 0.9rem;
+      text-shadow: 0 0 10px #00e5ff;
+      border-top: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    footer:hover {
+      text-shadow: 0 0 6px #00f0ff, 0 0 12px #33ffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+  
+  <h1>Contact Me</h1>
+
+  <form action="mailto:crossds@msn.com" method="POST" enctype="text/plain">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required></textarea>
+
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+
+  <a href="dashboard.html" class="btn back-btn">Back to Dashboard</a>
+
+  <footer>&copy; <span id="year"></span> Code by Cross. All Rights Reserved.</footer>
+
+  <script>
+    // Auto update footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ===== Particle Background =====
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    const numParticles = 80;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < numParticles; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.7,
+        dy: (Math.random() - 0.5) * 0.7
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00e5ff";
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          let dx = particles[i].x - particles[j].x;
+          let dy = particles[i].y - particles[j].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.strokeStyle = "rgba(0, 229, 255, 0.2)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      drawParticles();
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+  </script>  
+</body>
+</html>

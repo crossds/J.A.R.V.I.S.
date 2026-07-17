@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portfolio of David Cross - Web Developer skilled in HTML, CSS, JavaScript, React, Java,  Node.js, 
+  and UI/UX Design. Explore my projects, skills, and contact information.">
+  <meta name="keywords" content="David Cross, Web Developer, Portfolio, HTML, CSS, JavaScript, React, Java, Node.js, UI/UX Design,
+  Projects, Skills, Contact">
+  <meta name="author" content="David Cross">
+  <meta name="robots" content="index, follow"> 
+  <title>DAVID'S PORTFOLIO</title>
+  <style>
+    body {
+      margin: 0;
+      background:black;
+      color: #00e5ff;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding: 20%;
+    }
+
+    footer {
+          position: absolute;
+          bottom: 10px;
+          font-size: 0.9rem;
+          color: #00e5ff;
+          text-shadow: 0 0 5px #00e5ff;
+          z-index: 1;
+      }
+
+      footer:hover {
+      text-shadow: 0 0 6px #00f0ff, 0 0 12px #33ffff;
+    }
+      
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 229, 255, 0.05),
+        rgba(0, 229, 255, 0.05) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+      pointer-events: none;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: #0a0a0a;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="boot-text"></h1>
+  <div class="scanline"></div>
+  <div id="particles-js"></div>
+
+  <!-- Particles.js Library -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80 },
+        "color": { "value": "#00f0ff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6 },
+        "size": { "value": 3 },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#00f0ff",
+          "opacity": 0.4,
+          "width": 1
+        },
+        "move": { "enable": true, "speed": 2 }
+      },
+      "retina_detect": true
+    });
+  </script>
+
+<script>
+  const lines = [
+    "Initializing Portfolio...",
+    "Loading User Preferences...",
+    "Calibrating Sensors..."
+  ];
+
+  let index = 0;
+  const bootText = document.getElementById("boot-text");
+
+  function typeLine(line, callback) {
+    let charIndex = 0;
+    const typing = setInterval(() => {
+      bootText.textContent += line[charIndex];
+      charIndex++;
+      if (charIndex === line.length) {
+        clearInterval(typing);
+        setTimeout(callback, 500);
+      }
+    }, 50);
+  }
+
+  function bootSequence() {
+    if (index < lines.length) {
+      bootText.textContent = "";
+      typeLine(lines[index], () => {
+        index++;
+        bootSequence();
+      });
+    } else {
+      setTimeout(() => {
+       window.location.href = "dashboard.html"; // Go to Step 2 
+      }, 800);
+    }
+  }
+
+  bootSequence();
+</script>
+</body>
+
+<!-- Footer -->
+<footer>
+  &copy; <span id="year"></span> 2025 Code by Cross. All Rights Reserved.
+</footer> 
